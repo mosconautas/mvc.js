@@ -1,12 +1,12 @@
-# Plugin de plugin (in alpha)
+# Plugin de mvc (in alpha)
 
 ## Instalação
 
-Para instalar o plugin, basta executar o seguinte comando:
+Para instalar o mvc, basta executar o seguinte comando:
 
 ```bash
 npm config set @mosconautas:registry https://npm.pkg.github.com/mosconautas
-npm install @mosconautas/plugin
+npm install @mosconautas/mvc
 ```
 
 ## Contribuindo
