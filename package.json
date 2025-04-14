@@ -30,7 +30,7 @@
         "typescript": "^5.1.6"
     },
     "dependencies": {
-        "@mosconautas/auth": "^0.0.1-alpha.3",
+        "@mosconautas/auth": "^0.0.1-alpha.4",
         "@mosconautas/caching": "^0.0.1-alpha.0",
         "@mosconautas/config": "^0.0.1-alpha.0",
         "@mosconautas/data": "^0.0.1-alpha.2",
