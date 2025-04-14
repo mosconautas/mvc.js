@@ -1,6 +1,6 @@
 {
     "name": "@mosconautas/mvc",
-    "version": "0.0.1-alpha.1",
+    "version": "0.0.1-alpha.2",
     "main": "src/index.ts",
     "types": "src/index.ts",
     "keywords": [],
@@ -29,14 +29,14 @@
         "typescript": "^5.1.6"
     },
     "dependencies": {
-        "@mosconautas/auth": "^0.0.1-alpha.0",
+        "@mosconautas/auth": "^0.0.1-alpha.3",
         "@mosconautas/caching": "^0.0.1-alpha.0",
         "@mosconautas/config": "^0.0.1-alpha.0",
         "@mosconautas/data": "^0.0.1-alpha.2",
         "@mosconautas/database": "^0.0.1-alpha.1",
         "@mosconautas/error": "^0.0.1-alpha.1",
         "@mosconautas/logger": "^0.0.1-alpha.0",
-        "@mosconautas/router": "^0.0.1-alpha.0",
+        "@mosconautas/router": "^0.0.1-alpha.1",
         "@mosconautas/test": "^0.0.1-alpha.1",
         "@mosconautas/validation": "^0.0.1-alpha.1"
     }
