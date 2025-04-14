@@ -1,15 +1,18 @@
-import type { IBasicAuth } from "@mosconautas/auth";
+import type { IBasicAuthToken } from "@mosconautas/auth";
 import { IController, IRequest, IResponse, unauthorized } from "@mosconautas/router";
 
 export class BasicAuthController implements IController {
-    constructor(private readonly _controller: IController, private readonly _basicAuth: IBasicAuth) {}
+    constructor(
+        private readonly _controller: IController,
+        private readonly _basicAuth: IBasicAuthToken<boolean | object>
+    ) {}
 
     public async handle(request: Partial<IRequest<any, any, any>>): Promise<IResponse> {
         if (!request.headers?.has("authorization")) {
             return unauthorized("No authorization header provided");
         }
 
-        const auth = await this._basicAuth.verify<boolean | object>(request.headers.get("authorization")!);
+        const auth = await this._basicAuth.verify(request.headers.get("authorization")!);
         if (!auth) {
             return unauthorized(
                 "You aren’t authenticated, either not authenticated at all or authenticated incorrectly, but please reauthenticate and try again."
