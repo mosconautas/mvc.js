@@ -1,31 +1,27 @@
 import type { IUnitOfWork } from "@mosconautas/database";
-import {
-    UnitOfWorkCommiterMock,
-    UnitOfWorkInitializerMock,
-    UnitOfWorkRollbackerMock,
-} from "@mosconautas/database/mocks";
+import { UnitOfWorkCommiterMock, UnitOfWorkInitializerMock, UnitOfWorkRollbackMock } from "@mosconautas/database/mocks";
 import { badRequest, noContent } from "@mosconautas/router";
 import { combine } from "@mosconautas/test";
 import { ControllerMock, makeRequest } from "../../mocks";
 import { UnitOfWorkController } from "../../src";
 
 describe(UnitOfWorkController.name, () => {
-    let unitOfWorkInitializerMock: UnitOfWorkInitializerMock;
-    let unitOfWorkRollbackerMock: UnitOfWorkRollbackerMock;
+    let unitOfWorkInitializerMock: UnitOfWorkInitializerMock<any>;
+    let unitOfWorkRollbackMock: UnitOfWorkRollbackMock;
     let unitOfWorkCommiterMock: UnitOfWorkCommiterMock;
     let controllerMock: ControllerMock;
     let sut: UnitOfWorkController;
 
     beforeEach(() => {
         unitOfWorkInitializerMock = new UnitOfWorkInitializerMock();
-        unitOfWorkRollbackerMock = new UnitOfWorkRollbackerMock();
+        unitOfWorkRollbackMock = new UnitOfWorkRollbackMock();
         unitOfWorkCommiterMock = new UnitOfWorkCommiterMock();
         controllerMock = new ControllerMock();
         sut = new UnitOfWorkController(
             controllerMock,
             combine<IUnitOfWork>({
                 commit: unitOfWorkCommiterMock,
-                rollback: unitOfWorkRollbackerMock,
+                rollback: unitOfWorkRollbackMock,
                 initialize: unitOfWorkInitializerMock,
                 get isInitialized() {
                     return true;
@@ -45,7 +41,7 @@ describe(UnitOfWorkController.name, () => {
         expect(httpResponse).toBe(responseMock);
 
         unitOfWorkCommiterMock.calledOnce();
-        unitOfWorkRollbackerMock.calledNever();
+        unitOfWorkRollbackMock.calledNever();
     });
 
     it("Should rollback the unit of work when the controller returns a failed response", async () => {
@@ -59,7 +55,7 @@ describe(UnitOfWorkController.name, () => {
         expect(httpResponse).toBe(responseMock);
 
         unitOfWorkCommiterMock.calledNever();
-        unitOfWorkRollbackerMock.calledOnce();
+        unitOfWorkRollbackMock.calledOnce();
     });
 
     it("Should rollback the unit of work when the controller throws an error", async () => {
@@ -73,6 +69,6 @@ describe(UnitOfWorkController.name, () => {
         await expect(sut.handle(requestMock)).rejects.toBe(errorMock);
 
         unitOfWorkCommiterMock.calledNever();
-        unitOfWorkRollbackerMock.calledOnce();
+        unitOfWorkRollbackMock.calledOnce();
     });
 });

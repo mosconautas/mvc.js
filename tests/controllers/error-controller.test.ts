@@ -1,23 +1,26 @@
 import { DomainException } from "@mosconautas/error";
 import type { ILogger } from "@mosconautas/logger";
-import { LoggerErrorMock } from "@mosconautas/logger/mocks";
+import { LoggerErrorMock, LoggerWarningMock } from "@mosconautas/logger/mocks";
 import { badRequest, noContent, serverError } from "@mosconautas/router";
 import { combine } from "@mosconautas/test";
 import { ControllerMock, makeRequest } from "../../mocks";
-import { HandlerErrorController } from "../../src";
+import { ErrorController } from "../../src";
 
-describe(HandlerErrorController.name, () => {
+describe(ErrorController.name, () => {
+    let loggerWarningMock: LoggerWarningMock;
     let loggerErrorMock: LoggerErrorMock;
     let controllerMock: ControllerMock;
-    let sut: HandlerErrorController;
+    let sut: ErrorController;
 
     beforeEach(() => {
+        loggerWarningMock = new LoggerWarningMock();
         loggerErrorMock = new LoggerErrorMock();
         controllerMock = new ControllerMock();
-        sut = new HandlerErrorController(
+        sut = new ErrorController(
             controllerMock,
             combine<ILogger>({
                 error: loggerErrorMock,
+                warn: loggerWarningMock,
             })
         );
     });
@@ -40,12 +43,13 @@ describe(HandlerErrorController.name, () => {
 
     it("Should call the `LoggerError.error` with the correct error", async () => {
         const errorMock = new Error();
+        const responseMock = serverError(errorMock);
 
-        controllerMock.mockValueOnce(serverError(errorMock));
+        controllerMock.mockValueOnce(responseMock);
 
         await sut.handle(makeRequest());
 
-        loggerErrorMock.assert(errorMock.stack);
+        loggerErrorMock.assert(responseMock.body);
     });
 
     it("Should return 400 if the controller throws a `DomainException`", async () => {
