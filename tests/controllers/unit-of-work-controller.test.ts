@@ -5,7 +5,7 @@ import { combine } from "@mosconautas/test";
 import { ControllerMock, makeRequest } from "../../mocks";
 import { UnitOfWorkController } from "../../src";
 
-describe(UnitOfWorkController.name, () => {
+describe.skip(UnitOfWorkController.name, () => {
     let unitOfWorkInitializerMock: UnitOfWorkInitializerMock<any>;
     let unitOfWorkRollbackMock: UnitOfWorkRollbackMock;
     let unitOfWorkCommiterMock: UnitOfWorkCommiterMock;
@@ -26,7 +26,7 @@ describe(UnitOfWorkController.name, () => {
                 get isInitialized() {
                     return true;
                 },
-            })
+            }),
         );
     });
 

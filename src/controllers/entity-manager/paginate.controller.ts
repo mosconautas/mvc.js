@@ -5,7 +5,7 @@ import { IController, IRequest, IResponse, ok } from "@mosconautas/router";
 export class PaginateController<T extends object> implements IController {
     constructor(
         private readonly _viewModel: IViewModel<Page<T>>,
-        private readonly _readRepository: IReadRepository<T>
+        private readonly _readRepository: IReadRepository<T>,
     ) {}
 
     public async handle(request: IRequest): Promise<IResponse> {
@@ -17,8 +17,10 @@ export class PaginateController<T extends object> implements IController {
             pageSize: Number.parseInt(request.query.pageSize),
             where: where,
             orderBy: orderBy,
+            direction: request.query.direction,
+            pageToken: request.query.pageToken,
         });
 
-        return ok(this._viewModel.toJSON(entities));
+        return ok(await this._viewModel.toJSON(entities));
     }
 }

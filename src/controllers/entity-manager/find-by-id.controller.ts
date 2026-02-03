@@ -4,7 +4,10 @@ import { NotFoundException } from "@mosconautas/error";
 import { IController, IRequest, IResponse, badRequest, ok } from "@mosconautas/router";
 
 export class FindByIdController<T extends { id: string | number }> implements IController {
-    constructor(private readonly _viewModel: IViewModel<T>, private readonly _readRepository: IReadRepository<T>) {}
+    constructor(
+        private readonly _viewModel: IViewModel<T>,
+        private readonly _readRepository: IReadRepository<T>,
+    ) {}
 
     public async handle(request: IRequest): Promise<IResponse> {
         const ids: string[] = request.params?.id?.split(",");
@@ -12,7 +15,7 @@ export class FindByIdController<T extends { id: string | number }> implements IC
         if (ids.length > 1) {
             const entities = await this._readRepository.findById(ids);
 
-            return ok(entities.map((entity) => this._viewModel.toJSON(entity)));
+            return ok(await Promise.all(entities.map((entity) => this._viewModel.toJSON(entity))));
         }
 
         const entity = await this._readRepository.findById(ids[0]);
@@ -20,6 +23,6 @@ export class FindByIdController<T extends { id: string | number }> implements IC
             return badRequest(new NotFoundException(`The resource with id "${request.params.id}" was not found.`));
         }
 
-        return ok(this._viewModel.toJSON(entity));
+        return ok(await this._viewModel.toJSON(entity));
     }
 }
