@@ -9,14 +9,14 @@ export class DeleteByIdController<T extends { id: string | number }> implements 
         const ids: string[] = request.params?.id?.split(",");
 
         if (ids.length > 1) {
-            const deleteds = await this._writeRepository.deleteById(ids);
-            if (deleteds.includes(false)) {
+            const deleted = await this._writeRepository.deleteById(ids);
+            if (deleted.includes(false)) {
                 return badRequest(
                     new NotFoundException(
                         `Some resources with ids "${ids
-                            .filter((id, index) => deleteds[index] === false)
-                            .join(", ")}" were not found.`
-                    )
+                            .filter((id, index) => deleted[index] === false)
+                            .join(", ")}" were not found.`,
+                    ),
                 );
             }
 
