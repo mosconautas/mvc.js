@@ -1,10 +1,10 @@
-import type { IBearerToken } from "@mosconautas/auth";
+import type { IBearerTokenVerifier } from "@mosconautas/auth";
 import { IController, IRequest, IResponse, unauthorized } from "@mosconautas/router";
 
 export class BearerTokenController implements IController {
     constructor(
         private readonly _controller: IController,
-        private readonly _bearerToken: IBearerToken<boolean | object>
+        private readonly _bearerToken: IBearerTokenVerifier<boolean | object>
     ) {}
 
     public async handle(request: Partial<IRequest<any, any, any>>): Promise<IResponse> {

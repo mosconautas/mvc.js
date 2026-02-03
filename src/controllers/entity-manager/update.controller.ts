@@ -6,22 +6,27 @@ import { IController, IRequest, IResponse, badRequest, ok } from "@mosconautas/r
 export class UpdateController<T extends { id: string | number }> implements IController {
     constructor(
         private readonly _viewModel: IViewModel<T>,
-        private readonly _dataTransferObject: IDataTransferObject<IRequest, T>,
-        private readonly _writeRepository: IWriteRepository<T>
+        private readonly _writeRepository: IWriteRepository<T>,
+        private readonly _dataTransferObject: IDataTransferObject<IRequest, T | T[]>,
     ) {}
 
     public async handle(request: IRequest): Promise<IResponse> {
-        const { updated, entity } = await this._writeRepository.update(
-            this._dataTransferObject.toDataTransferObject(request)
-        );
-        if (updated === false) {
+        const dto = await this._dataTransferObject.toDataTransferObject(request);
+        const entities = Array.isArray(dto) ? dto : [dto];
+
+        const updated = await this._writeRepository.update(entities);
+        if (updated.length === 0) {
             return badRequest(
                 new NotFoundException(
-                    `The resource with id "${request.params.id}" was not found or does not contain changes to be applied`
-                )
+                    `The resource with id "${request.params.id}" was not found or does not contain changes to be applied`,
+                ),
             );
         }
 
-        return ok(this._viewModel.toJSON(entity));
+        if (Array.isArray(dto)) {
+            return ok(await Promise.all(updated.map((entity) => this._viewModel.toJSON(entity))));
+        }
+
+        return ok(await this._viewModel.toJSON(updated[0]));
     }
 }

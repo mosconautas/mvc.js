@@ -1,13 +1,15 @@
-import { ArgumentParamException } from "@mosconautas/error";
 import { badRequest, IController, IRequest, IResponse } from "@mosconautas/router";
-import type { IValidation } from "@mosconautas/validation";
+import { IValidation } from "@mosconautas/validation";
 
 /**
  * @description A controller that validates the request before calling the controller.
  * @description Supports only `body`, `query`, `params` and `headers` validation.
  */
 export class ValidationController implements IController {
-    constructor(private readonly _controller: IController, private readonly _validation: IValidation) {}
+    constructor(
+        private readonly _controller: IController,
+        private readonly _validation: IValidation,
+    ) {}
 
     public async handle(request: IRequest): Promise<IResponse> {
         const values = {
@@ -17,9 +19,9 @@ export class ValidationController implements IController {
             body: request.body,
         };
 
-        const invalid = await this._validation.validate(values);
-        if (invalid) {
-            return badRequest(new ArgumentParamException(values, invalid));
+        const exception = await this._validation.validate(values);
+        if (exception) {
+            return badRequest(exception);
         }
 
         return await this._controller.handle(request);

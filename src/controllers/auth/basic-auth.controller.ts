@@ -1,10 +1,10 @@
-import type { IBasicAuthToken } from "@mosconautas/auth";
+import type { IBasicAuthTokenVerifier } from "@mosconautas/auth";
 import { IController, IRequest, IResponse, unauthorized } from "@mosconautas/router";
 
 export class BasicAuthController implements IController {
     constructor(
         private readonly _controller: IController,
-        private readonly _basicAuth: IBasicAuthToken<boolean | object>
+        private readonly _basicAuth: IBasicAuthTokenVerifier<boolean | object>
     ) {}
 
     public async handle(request: Partial<IRequest<any, any, any>>): Promise<IResponse> {
