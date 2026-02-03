@@ -3,6 +3,7 @@ export * from "./entity-manager";
 export * from "./error.controller";
 export * from "./health.controller";
 export * from "./multer";
+export * from "./multipart";
 export * from "./not-found.controller";
 export * from "./ping.controller";
 export * from "./unit-of-work.controller";
