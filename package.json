@@ -21,10 +21,11 @@
         "format": "npx @biomejs/biome format --write ."
     },
     "devDependencies": {
-        "@swc/jest": "^0.2.27",
-        "@types/jest": "^29.5.6",
-        "@types/node": "^20.4.4",
+        "@swc/core": "^1.15.11",
+        "@swc/jest": "^0.2.39",
+        "@types/jest": "^29.5.14",
         "@types/multer": "^1.4.12",
+        "@types/node": "^20.4.4",
         "jest": "^29.7.0",
         "tsx": "^3.14.0",
         "typescript": "^5.1.6"
@@ -34,12 +35,12 @@
         "@mosconautas/caching": "^0.0.1-alpha.0",
         "@mosconautas/config": "^0.0.1-alpha.0",
         "@mosconautas/data": "^0.0.1-alpha.2",
-        "@mosconautas/database": "^0.0.1-alpha.1",
-        "@mosconautas/error": "^0.0.1-alpha.1",
+        "@mosconautas/database": "^0.0.1-alpha.16",
+        "@mosconautas/error": "^0.0.1-alpha.2",
         "@mosconautas/logger": "^0.0.1-alpha.0",
         "@mosconautas/router": "^0.0.1-alpha.1",
         "@mosconautas/test": "^0.0.1-alpha.1",
-        "@mosconautas/validation": "^0.0.1-alpha.1",
+        "@mosconautas/validation": "^0.0.1-alpha.10",
         "multer": "^1.4.5-lts.2"
     }
 }
