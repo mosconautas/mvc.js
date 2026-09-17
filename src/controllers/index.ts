@@ -1,6 +1,6 @@
 export * from "./auth";
 export * from "./cache.controller";
-export * from "./entity-manager";
+export * from "./crud";
 export * from "./error.controller";
 export * from "./health.controller";
 export * from "./multer";

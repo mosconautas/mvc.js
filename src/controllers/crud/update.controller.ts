@@ -1,4 +1,4 @@
-import type { IDataTransferObject, IViewModel } from "@mosconautas/data";
+import type { IDto, IViewModel } from "@mosconautas/data";
 import type { IWriteRepository } from "@mosconautas/database";
 import { NotFoundException } from "@mosconautas/error";
 import { IController, IRequest, IResponse, badRequest, ok } from "@mosconautas/router";
@@ -7,11 +7,11 @@ export class UpdateController<T extends { id: object }> implements IController {
     constructor(
         private readonly _viewModel: IViewModel<T>,
         private readonly _writeRepository: IWriteRepository<T>,
-        private readonly _dataTransferObject: IDataTransferObject<IRequest, T | T[]>,
+        private readonly _dataTransferObject: IDto<IRequest, T | T[]>,
     ) {}
 
     public async handle(request: IRequest): Promise<IResponse> {
-        const dto = await this._dataTransferObject.toDataTransferObject(request);
+        const dto = await this._dataTransferObject.toDto(request);
         const entities = Array.isArray(dto) ? dto : [dto];
 
         const updated = await this._writeRepository.update(entities);
