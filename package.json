@@ -41,7 +41,7 @@
         "@mosconautas/logger": "^0.0.1-alpha.0",
         "@mosconautas/router": "^0.0.1-alpha.11",
         "@mosconautas/test": "^0.0.1-alpha.1",
-        "@mosconautas/validation": "^0.0.1-alpha.10",
+        "@mosconautas/validation": "^0.0.1-alpha.11",
         "multer": "^2.2.0"
     }
 }
